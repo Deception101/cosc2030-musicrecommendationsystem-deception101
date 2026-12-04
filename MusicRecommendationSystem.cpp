@@ -86,16 +86,19 @@ void MusicRecommendationSystem::createPlaylist(const string& startSongName) cons
         toExplore.pop();
         playlist.push_back(current);
 
-        // Enqueue unvisited recommended songs.                                   // <-- NEW
-        // Row `current` of the matrix holds every song recommended by `current`. // <-- NEW
-        for (size_t next = 0; next < graph[current].size(); ++next) {             // <-- NEW
-            if (graph[current][next] == 1 && !visited[next]) {                    // <-- NEW
-                visited[next] = true;   // mark when enqueued so it is never queued twice  // <-- NEW
-                toExplore.push(next);                                             // <-- NEW
-            }                                                                     // <-- NEW
-        }                                                                         // <-- NEW
-    }
+        // Enqueue unvisited recommended songs.                                   
+        for (size_t next = 0; next < graph[current].size(); ++next) {             
+            if (graph[current][next] == 1 && !visited[next]) {                    
+                visited[next] = true;  
+                toExplore.push(next);                                             
+            }                                                                     
+        }                                                                         
+        }
 
-    // TODO: Replace this section with code to display the playlist
-    // Hint: Use a loop to iterate through `playlist` and call the `displaySimple` method for each song.
+    // Display the playlist in the order the songs were reached  
+    cout << "\nPlaylist starting from \"" << startSongName << "\":\n";         
+    for (size_t i = 0; i < playlist.size(); ++i) {                            
+        cout << i + 1 << ". ";                                                
+        songLibrary[playlist[i]].displaySimple();                             
+    }                                                                         
 }
