@@ -1,5 +1,6 @@
 #include "MusicRecommendationSystem.h"
 #include <iostream>
+#include <iomanip>
 
 using namespace std;
 
@@ -43,6 +44,20 @@ void MusicRecommendationSystem::displaySongs() const {
 void MusicRecommendationSystem::displayRecommendations() const {
     cout << "Recommendation Graph (Adjacency Matrix):\n";
     // Display all values of adjacency matrix
+    
+    cout << "     ";                                      
+    for (size_t col = 0; col < graph.size(); ++col) {
+        cout << setw(3) << col;
+    }
+    cout << "\n";
+
+    for (size_t row = 0; row < graph.size(); ++row) {
+        cout << setw(3) << row << " |";
+        for (size_t col = 0; col < graph[row].size(); ++col) {
+            cout << setw(3) << graph[row][col];
+        }
+        cout << "\n";
+    }                                                     
 }
 
 void MusicRecommendationSystem::createPlaylist(const string& startSongName) const {
