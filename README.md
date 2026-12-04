@@ -37,4 +37,24 @@ g++ main.cpp MusicRecommendationSystem.cpp Song.cpp Artist.cpp -o musicRecommend
 ./musicRecommendationSystem
 
 
+
 # Reflection Questions (see week 14 slides - type your answers below)
+
+# 1. What type of search is happening in the playlist creation (BFS or DFS)? How do you know?
+It's a BFS. A DFS would use a stack or recursion instead. The output shows it too.
+
+# 2. Would resizing the adjacency matrix in `addSong` still be efficient for thousands of new songs?
+No. Each call to `addSong` loops over every existing row to add a column, then builds a new row.
+
+# 3. In what real-world scenarios might BFS be preferred for recommendations, and when might DFS be more effective?
+BFS finds recommendations on how close they are to the starting song. This is useful when you want to show similar songs first. DFS might be better for making longer playlists because it follows one recommendation at a time instead of jumping between different branches.
+
+# 4. How could user feedback be integrated to make recommendations more personalized?
+User feedback could help make recommendations more personal.
+
+# 5. Three examples of recommendation systems used by audio or video streaming services
+Netflix uses different algorithms to recommend movies and shows based on what people watch and rate. It also organizes recommendations based on what people might enjoy.
+
+Spotify uses song information to find similar music. It uses a graph system called HNSW to help find songs that are close to each other.
+
+YouTube uses two steps to recommend videos. First, it finds videos you might like, then it ranks them to decide which ones to show first.
