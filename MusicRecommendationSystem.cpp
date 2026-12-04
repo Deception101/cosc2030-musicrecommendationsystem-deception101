@@ -23,9 +23,9 @@ void MusicRecommendationSystem::addSong(const Song& song) {
 void MusicRecommendationSystem::addRecommendation(int fromSongIndex, int toSongIndex) {
     try {
         // Make sure indices are within bounds
-        int librarySize = static_cast<int>(songLibrary.size());                    // <-- NEW
-        if (fromSongIndex < 0 || fromSongIndex >= librarySize ||                   // <-- CHANGED
-            toSongIndex < 0 || toSongIndex >= librarySize) {                       // <-- CHANGED
+        int librarySize = static_cast<int>(songLibrary.size());                 
+        if (fromSongIndex < 0 || fromSongIndex >= librarySize ||                   
+            toSongIndex < 0 || toSongIndex >= librarySize) {                       
             throw out_of_range("Vertex index out of bounds.");
         }
         // Add the edge to the graph   
