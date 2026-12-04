@@ -20,11 +20,12 @@ void MusicRecommendationSystem::addSong(const Song& song) {
 
 void MusicRecommendationSystem::addRecommendation(int fromSongIndex, int toSongIndex) {
     try {
-        // Make sure indices are within bounds
+                // Make sure indices are within bounds
         if (fromSongIndex >= songLibrary.size() || toSongIndex >= songLibrary.size()) {
             throw out_of_range("Vertex index out of bounds.");
         }
-        // TODO: Add the edge to the graph (directed)
+        // Add the edge to the graph   
+        graph[fromSongIndex][toSongIndex] = 1;                                     
     } catch (const out_of_range& e) {
         cout << "Error: " << e.what() << endl;
     }
