@@ -43,6 +43,7 @@ int main() {
     system.addRecommendation(4, 1); // "Stairway to Heaven" -> "Bohemian Rhapsody"
     system.addRecommendation(1, 6); // "Bohemian Rhapsody" -> "We Will Rock You"
     system.addRecommendation(7, 0); // "Yesterday" -> "Hey Jude"
+    system.addRecommendation(5, 1); // "Someone Like You" -> "Bohemian Rhapsody" 
 
     // Display the songs
     cout << "Song Library:\n";
