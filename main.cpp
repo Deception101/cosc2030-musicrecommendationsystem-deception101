@@ -47,6 +47,8 @@ int main() {
     // Display the songs
     cout << "Song Library:\n";
     system.displaySongs();
+    
+    system.displayRecommendations();                                   
 
     // Generate playlists based on recommendations
     cout << "\nGenerate a Playlist\n";
